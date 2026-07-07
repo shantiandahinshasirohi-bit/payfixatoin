@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>वेतन निर्धारण रजिस्टर — RCS (RP) Rules 2008 &amp; 2013</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --paper:#f1e9d6;
+    --paper-dark:#e6dabe;
+    --ink:#1c2e4a;
+    --ink-soft:#3a4a63;
+    --maroon:#7a1f2b;
+    --maroon-deep:#5c1620;
+    --brass:#a9803f;
+    --brass-line:#c7a765;
+    --ok-green:#2f5c3f;
+    --shadow: rgba(28,46,74,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(0deg, rgba(169,128,63,0.05) 0px, rgba(169,128,63,0.05) 1px, transparent 1px, transparent 34px),
+      radial-gradient(ellipse at top left, #f7f0dd 0%, var(--paper) 55%, var(--paper-dark) 100%);
+    color:var(--ink);
+    font-family:'Noto Sans Devanagari','Noto Serif Devanagari',serif;
+    line-height:1.55;
+    min-height:100vh;
+    position:relative;
+  }
+  .watermark{
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  }
+  .watermark span{
+    position:absolute; white-space:nowrap;
+    font-family:'Playfair Display',serif; font-weight:700;
+    font-size:52px; color:var(--ink); opacity:0.05;
+    transform:rotate(-28deg);
+  }
+  .wrap{position:relative; z-index:1;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* ---------- Header / masthead ---------- */
+  .masthead{
+    border:2px solid var(--ink);
+    border-image: none;
+    position:relative;
+    padding:26px 30px 22px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0));
+    box-shadow: 0 1px 0 var(--brass-line), 0 3px 0 rgba(0,0,0,0.04);
+  }
+  .masthead::before, .masthead::after{
+    content:"";position:absolute; top:6px; bottom:6px; width:2px; background:var(--brass-line);
+  }
+  .masthead::before{left:6px;} .masthead::after{right:6px;}
+  .eyebrow{
+    font-family:'Space Mono',monospace; letter-spacing:.18em; text-transform:uppercase;
+    font-size:11px; color:var(--maroon-deep); text-align:center; margin-bottom:6px;
+  }
+  h1{
+    font-family:'Playfair Display', 'Noto Serif Devanagari', serif;
+    text-align:center; margin:0; font-size:clamp(24px,4vw,38px); color:var(--ink);
+    font-weight:700;
+  }
+  .sub{
+    text-align:center; font-size:14.5px; color:var(--ink-soft); margin-top:8px;
+  }
+  .file-tab{
+    display:flex; justify-content:center; gap:22px; margin-top:16px; flex-wrap:wrap;
+    font-family:'Space Mono',monospace; font-size:11.5px; color:var(--brass);
+  }
+  .file-tab span{border:1px solid var(--brass-line); padding:3px 10px; border-radius:2px; background:rgba(255,255,255,0.4);}
+
+  /* ---------- Register sections ---------- */
+  .register{
+    margin-top:26px; background:rgba(255,255,255,0.38);
+    border:1px solid var(--brass-line); border-radius:2px;
+    padding:22px 24px;
+    position:relative;
+  }
+  .register > .num{
+    position:absolute; top:-13px; left:20px; background:var(--maroon);
+    color:#f6ead0; font-family:'Space Mono',monospace; font-size:12px;
+    padding:3px 10px; border-radius:2px; letter-spacing:.05em;
+  }
+  h2{
+    font-family:'Playfair Display',serif; font-size:19px; color:var(--maroon-deep);
+    margin:6px 0 16px; border-bottom:1px dashed var(--brass-line); padding-bottom:8px;
+  }
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 22px;}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+  label{
+    display:block; font-size:13px; color:var(--ink-soft); margin-bottom:5px; font-weight:600;
+  }
+  select, input[type=number], input[type=date], input[type=text]{
+    width:100%; padding:9px 10px; border:1px solid var(--brass-line);
+    background:#fdfaf1; color:var(--ink); border-radius:2px; font-size:14.5px;
+    font-family:inherit;
+  }
+  select:focus, input:focus{outline:2px solid var(--maroon); outline-offset:1px;}
+  .field{margin-bottom:6px;}
+  .checkline{display:flex; align-items:center; gap:9px; margin-top:8px;}
+  .checkline input{width:auto;}
+  .checkline label{margin:0; font-weight:500;}
+  .hint{font-size:11.5px; color:#6b6250; margin-top:4px;}
+
+  .promo-box{
+    margin-top:14px; padding:14px 16px; border:1px dashed var(--brass-line);
+    border-radius:2px; background:rgba(255,255,255,0.35); display:none;
+  }
+  .promo-box.show{display:block;}
+
+  .actions{text-align:center; margin-top:22px;}
+  button.calc{
+    font-family:'Playfair Display',serif; font-weight:700; font-size:17px;
+    background:var(--maroon); color:#f6ead0; border:none; padding:13px 34px;
+    border-radius:2px; cursor:pointer; letter-spacing:.03em;
+    box-shadow:0 3px 0 var(--maroon-deep);
+    transition:transform .08s ease;
+  }
+  button.calc:hover{transform:translateY(-1px);}
+  button.calc:active{transform:translateY(2px); box-shadow:0 1px 0 var(--maroon-deep);}
+
+  /* ---------- Results ---------- */
+  #results{display:none; margin-top:30px;}
+  .seal-row{display:flex; align-items:center; gap:26px; flex-wrap:wrap; justify-content:center; margin-bottom:24px;}
+  .seal{
+    width:158px; height:158px; border-radius:50%;
+    border:3px double var(--maroon);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:var(--maroon-deep); background:radial-gradient(circle at 35% 30%, #fff5e0, #f1e0c0 70%);
+    box-shadow:0 4px 10px var(--shadow);
+    transform:rotate(-4deg);
+  }
+  .seal .tag{font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.12em;}
+  .seal .amt{font-family:'Playfair Display',serif; font-size:26px; font-weight:700; margin:4px 0;}
+  .seal .gp{font-size:11px;}
+  .seal-desc{max-width:420px; font-size:14px; color:var(--ink-soft);}
+  .seal-desc b{color:var(--ink);}
+
+  table.trace{width:100%; border-collapse:collapse; margin-top:10px; font-size:13.6px;}
+  table.trace th, table.trace td{
+    border:1px solid var(--brass-line); padding:8px 10px; text-align:left;
+  }
+  table.trace th{
+    background:var(--maroon); color:#f6ead0; font-weight:600; font-size:12.5px;
+  }
+  table.trace tr:nth-child(even) td{background:rgba(169,128,63,0.08);}
+  table.trace td.amt{font-family:'Space Mono',monospace; text-align:right; color:var(--ok-green); font-weight:700;}
+
+  .note{
+    margin-top:18px; font-size:12.5px; color:#6b6250; border-left:3px solid var(--brass-line);
+    padding:8px 12px; background:rgba(255,255,255,0.3);
+  }
+  footer{text-align:center; margin-top:40px; font-size:11.5px; color:#8a7f65; font-family:'Space Mono',monospace;}
+</style>
+</head>
+<body>
+<div class="watermark" id="watermark"></div>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">राजस्थान सिविल सेवा (संशोधित वेतन) नियम</div>
+    <h1>वेतन निर्धारण रजिस्टर</h1>
+    <div class="sub">6th Pay Commission &nbsp;•&nbsp; RCS (RP) Rules, 2008 &amp; इसका 2013 पुनर्निर्धारण</div>
+    <div class="file-tab">
+      <span>फॉर्म्युला 1.86</span>
+      <span>राउंड-ऑफ नेक्स्ट-10</span>
+      <span>वार्षिक वृद्धि 3%</span>
+      <span>प्रभावी 01.09.2006</span>
+    </div>
+    <div style="text-align:center; margin-top:12px; font-size:11px; color:var(--brass); font-family:'Space Mono',monospace; letter-spacing:.08em;">
+      MADE BY BHARAT MALI &nbsp;·&nbsp; COLLECTORATE, ZILA SIROHI
+    </div>
+  </div>
+
+  <div class="register">
+    <div class="num">प्रविष्टि — 1</div>
+    <h2>कार्मिक का 5th Pay विवरण</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="scale">5th Pay वेतनमान (Existing Pay Scale)</label>
+        <select id="scale"></select>
+      </div>
+      <div class="field">
+        <label for="basic5">5th Pay में मूल वेतन (1 सितंबर 2006 को)</label>
+        <input type="number" id="basic5" placeholder="जैसे 5300">
+      </div>
+      <div class="field">
+        <label for="optDate">6th Pay में नियतन की दिनांक (Option Date)</label>
+        <input type="date" id="optDate" value="2006-09-01">
+        <div class="hint">डिफॉल्ट 01.09.2006 — या वार्षिक वृद्धि / पदोन्नति की दिनांक चुनें</div>
+      </div>
+      <div class="field">
+        <label for="uptoDate">वेतन वृद्धि चार्ट किस दिनांक तक चाहिए</label>
+        <input type="date" id="uptoDate">
+      </div>
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="probationer">
+      <label for="probationer">01.09.2006 के बाद नियुक्त 'प्रोबेशनर ट्रेनी' है (Column-4 न्यूनतम वेतन पर नियतन)</label>
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="promoToggle">
+      <label for="promoToggle">बीच में पदोन्नति / ACP मिली है</label>
+    </div>
+    <div class="promo-box" id="promoBox">
+      <div class="grid">
+        <div class="field">
+          <label for="promoDate">पदोन्नति / ACP की दिनांक</label>
+          <input type="date" id="promoDate">
+        </div>
+        <div class="field">
+          <label for="promoGP">नया Grade Pay (पदोन्नत पद का)</label>
+          <select id="promoGP"></select>
+        </div>
+      </div>
+      <div class="hint">सूत्र: एक वेतन वृद्धि (3%) दें, फिर पुराने-नए Grade Pay का अंतर जोड़ें। न्यूनतम से कम होने पर नए पे-बैंड के न्यूनतम पर स्थिर।</div>
+    </div>
+    <div class="actions">
+      <button class="calc" id="calcBtn">वेतन निर्धारण करें</button>
+    </div>
+  </div>
+
+  <div id="results">
+    <div class="register">
+      <div class="num">परिणाम</div>
+      <h2>अंतिम स्वीकृत मूल वेतन</h2>
+      <div class="seal-row">
+        <div class="seal">
+          <div class="tag">अनुमोदित मूल वेतन</div>
+          <div class="amt" id="finalAmt">—</div>
+          <div class="gp" id="finalGP">—</div>
+        </div>
+        <div class="seal-desc" id="finalDesc"></div>
+      </div>
+    </div>
+
+    <div class="register">
+      <div class="num">प्रविष्टि — 2</div>
+      <h2>चरण-दर-चरण गणना विवरण (Step-by-step Trace)</h2>
+      <table class="trace" id="traceTable">
+        <thead><tr><th>दिनांक</th><th>विवरण</th><th style="text-align:right">मूल वेतन (₹)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      नोट: यह कैलकुलेटर उपलब्ध स्लाइड सामग्री व RCS (RP) Rules 2008/2013 के सामान्य सूत्रों पर आधारित है। सेवा-पात्रता (6 माह), पे-बैंड अधिकतम सीमा, तथा GP 2400 (2013) के तीन उप-वर्गों जैसी बारीक स्थितियाँ सरल मानकर ली गई हैं — अंतिम निर्धारण से पहले संबंधित कार्यालय से सत्यापन अवश्य करें।
+    </div>
+  </div>
+
+  <footer>
+    <div>RCS (RP) RULES 2008 &amp; 2013 · PAY FIXATION REGISTER</div>
+    <div style="margin-top:6px; letter-spacing:.04em;">Made by Bharat Mali &nbsp;•&nbsp; Collectorate, Zila Sirohi</div>
+  </footer>
+</div>
+
+<script>
+/* ---------------- Data tables (from RCS(RP) Rules 2008 & 2013 Schedule-I) ---------------- */
+const SCHEDULE = [
+ {id:1, scale:"2550-55-2660-60-3200 (-1S)", gp08:1300, pbMin08:4750, gp13:1700, pbMin13:5200},
+ {id:2, scale:"2610-60-3150-65-3540 (-1S)", gp08:1400, pbMin08:4750, gp13:1700, pbMin13:5200},
+ {id:3, scale:"2650-65-3300-70-4000 (-1S)", gp08:1650, pbMin08:4750, gp13:1750, pbMin13:5200},
+ {id:4, scale:"2750-70-3800-75-4400 (PB-1)", gp08:1800, pbMin08:5200, gp13:1900, pbMin13:5200},
+ {id:5, scale:"2950-75-4075-80-4475 (PB-1)", gp08:1850, pbMin08:5200, gp13:2000, pbMin13:5200},
+ {id:6, scale:"3050-75-3950-80-4590 (PB-1)", gp08:1900, pbMin08:5200, gp13:2400, pbMin13:5200},
+ {id:7, scale:"3200-85-4900 (PB-1)", gp08:2000, pbMin08:5200, gp13:2400, pbMin13:5200},
+ {id:8, scale:"3400-90-5200 (PB-1)", gp08:2100, pbMin08:5200, gp13:2400, pbMin13:5200},
+ {id:9, scale:"4000-100-6000 (PB-1)", gp08:2400, pbMin08:5200, gp13:2800, pbMin13:5200},
+ {id:10, scale:"4500-125-7000 (PB-1)", gp08:2800, pbMin08:5200, gp13:2800, pbMin13:5200},
+ {id:11, scale:"5000-150-8000 (PB-2)", gp08:3200, pbMin08:9300, gp13:3600, pbMin13:9300},
+ {id:12, scale:"5500-175-9000 (PB-2)", gp08:3600, pbMin08:9300, gp13:4200, pbMin13:9300},
+ {id:13, scale:"6500-200-10500 (PB-2)", gp08:4200, pbMin08:9300, gp13:4800, pbMin13:9300},
+ {id:14, scale:"7500-250-12000 (PB-2)", gp08:4800, pbMin08:9300, gp13:5400, pbMin13:15600},
+ {id:15, scale:"8000-275-13500 (PB-2/PB-3)", gp08:5400, pbMin08:15600, gp13:5400, pbMin13:15600},
+ {id:16, scale:"9000-300-14400 (PB-3)", gp08:6000, pbMin08:15600, gp13:6000, pbMin13:15600},
+ {id:17, scale:"10000-325-15200 (PB-3)", gp08:6600, pbMin08:15600, gp13:6600, pbMin13:15600},
+ {id:18, scale:"10650-325-15850 (PB-3)", gp08:6800, pbMin08:15600, gp13:6800, pbMin13:15600},
+ {id:19, scale:"11300-350-16200 (PB-3)", gp08:7200, pbMin08:15600, gp13:7200, pbMin13:15600},
+ {id:20, scale:"12000-375-16500 (PB-3)", gp08:7600, pbMin08:15600, gp13:7600, pbMin13:15600},
+ {id:21, scale:"13500-400-17500 (PB-3)", gp08:8200, pbMin08:15600, gp13:8200, pbMin13:15600},
+ {id:22, scale:"14300-400-18300 (PB-4)", gp08:8700, pbMin08:37400, gp13:8700, pbMin13:37400},
+ {id:23, scale:"16400-450-20000 (PB-4)", gp08:8900, pbMin08:37400, gp13:8900, pbMin13:37400},
+ {id:24, scale:"18400-500-22400 (PB-4)", gp08:10000, pbMin08:37400, gp13:10000, pbMin13:37400},
+];
+
+const ENTRY_2008 = {
+ 1300:6050,1400:6260,1650:6580,1800:7000,1850:7340,1900:7580,2000:7960,2100:8430,
+ 2400:9840,2800:11170,3200:12500,3600:13830,4200:16290,4800:18750,5400:21000,
+ 6000:22740,6600:25200,6800:26610,7200:28220,7600:29920,8200:33310,8700:46100,8900:48590,10000:54700
+};
+const ENTRY_2013 = {
+ 1700:6900,1750:7000,1900:7100,2000:7490,2400:8080,2800:10240,3600:12900,4200:14430,
+ 4800:16890,5400:21000,6000:22740,6600:25200,6800:26610,7200:28220,7600:29920,8200:33310,
+ 8700:46100,8900:48590,10000:54700
+};
+// GP08 -> one time increase amount (2013), only for those never promoted
+const ONE_TIME_INCREASE = {1300:0,1400:100,1650:150,1800:150,1850:150,1900:0,2000:100,2100:200,2400:0,2800:300};
+
+// GP08 -> GP13 mapping (works no matter which scale a promotion/ACP has moved the karmik into)
+const GP08_TO_GP13 = {};
+const GP13_TO_PBMIN = {};
+SCHEDULE.forEach(s=>{
+  GP08_TO_GP13[s.gp08] = s.gp13;
+  GP13_TO_PBMIN[s.gp13] = s.pbMin13;
+});
+
+const ALL_GPS = [1300,1400,1650,1700,1750,1800,1850,1900,2000,2100,2400,2800,3200,3600,4200,4800,5400,6000,6600,6800,7200,7600,8200,8700,8900,10000];
+
+function nextTen(x){
+  // Step 1: normal rounding to nearest rupee (.5 and above rounds up, .4 and below is dropped)
+  const wholeRupee = Math.round(x);
+  // Step 2: 'Next 10' rule — always round up to the next multiple of 10
+  return Math.ceil(wholeRupee/10)*10;
+}
+function fmtDate(d){ return d.toLocaleDateString('hi-IN',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function parseScaleSteps(scaleStr){
+  const clean = scaleStr.split('(')[0].trim();
+  const parts = clean.split('-').map(Number);
+  let points=[], steps=[];
+  for(let i=0;i<parts.length;i+=2) points.push(parts[i]);
+  for(let i=1;i<parts.length;i+=2) steps.push(parts[i]);
+  return {points, steps};
+}
+function getIncrementStep(scaleStr, basic){
+  const {points, steps} = parseScaleSteps(scaleStr);
+  for(let i=0;i<steps.length;i++){
+    if(basic < points[i+1] || i === steps.length-1) return steps[i];
+  }
+  return steps[steps.length-1] || 0;
+}
+
+/* ---------------- Watermark ---------------- */
+(function fillWatermark(){
+  const wm = document.getElementById('watermark');
+  const text = "AccBharatMali";
+  function build(){
+    wm.innerHTML = '';
+    const pageH = Math.max(document.body.scrollHeight, window.innerHeight);
+    const pageW = window.innerWidth;
+    const stepX = 300, stepY = 160;
+    for(let y=-60; y<pageH+60; y+=stepY){
+      for(let x=-120; x<pageW+120; x+=stepX){
+        const s = document.createElement('span');
+        s.textContent = text;
+        s.style.left = x+'px';
+        s.style.top = y+'px';
+        wm.appendChild(s);
+      }
+    }
+  }
+  build();
+  window.addEventListener('resize', build);
+  window.addEventListener('load', build);
+  setTimeout(build, 500);
+})();
+
+/* ---------------- Populate UI ---------------- */
+const scaleSel = document.getElementById('scale');
+SCHEDULE.forEach(s=>{
+  const opt = document.createElement('option');
+  opt.value = s.id;
+  opt.textContent = `${s.scale}  →  GP08 ${s.gp08} / GP13 ${s.gp13}`;
+  scaleSel.appendChild(opt);
+});
+const promoGPSel = document.getElementById('promoGP');
+ALL_GPS.forEach(gp=>{
+  const opt = document.createElement('option'); opt.value = gp; opt.textContent = "GP " + gp;
+  promoGPSel.appendChild(opt);
+});
+document.getElementById('uptoDate').value = new Date().toISOString().slice(0,10);
+document.getElementById('promoToggle').addEventListener('change', e=>{
+  document.getElementById('promoBox').classList.toggle('show', e.target.checked);
+});
+
+/* ---------------- Core calculation ---------------- */
+document.getElementById('calcBtn').addEventListener('click', ()=>{
+  const sched = SCHEDULE.find(s=>s.id == scaleSel.value);
+  const basic5 = parseFloat(document.getElementById('basic5').value);
+  const isProb = document.getElementById('probationer').checked;
+  const optDate = new Date(document.getElementById('optDate').value);
+  const uptoDate = new Date(document.getElementById('uptoDate').value);
+  const promoOn = document.getElementById('promoToggle').checked;
+  const promoDate = promoOn ? new Date(document.getElementById('promoDate').value) : null;
+  const promoGP = promoOn ? parseFloat(promoGPSel.value) : null;
+
+  if((!isProb && (isNaN(basic5) || basic5<=0)) || isNaN(optDate.getTime())){
+    alert('कृपया 5th Pay मूल वेतन एवं नियतन दिनांक सही भरें।'); return;
+  }
+
+  const trace = [];
+  let gp = sched.gp08, pbMin = sched.pbMin08, basic;
+  const july2013 = new Date(2013,6,1);
+
+  // Special case: 5th pay annual increment fell 2 Jan - 30 Jun 2006 -> add one increment first
+  let effectiveBasic5 = basic5;
+  let specialNote = "";
+  const specStart = new Date(2006,0,2), specEnd = new Date(2006,5,30);
+  const incDateField = document.getElementById('optDate').value; // reused as proxy; user enters actual increment date manually via option date only if before 2013 case relevant
+  // We ask user's own 5th-pay increment date is same as optDate only in special corner-case scenario; keep simple: skip auto-detection unless optDate within window AND applying 2013 rule.
+  if(!isProb && optDate >= specStart && optDate <= specEnd){
+    const step = getIncrementStep(sched.scale, basic5);
+    effectiveBasic5 = basic5 + step;
+    specialNote = `5th वेतनमान में वार्षिक वृद्धि 02.01.2006-30.06.2006 के मध्य होने से पहले एक वृद्धि (+${step}) जोड़ी गई`;
+  }
+
+  // Initial fixation
+  if(isProb){
+    basic = ENTRY_2008[gp] || (nextTen(basic5*1.86)+gp);
+    trace.push({date:optDate, label:`प्रोबेशनर-ट्रेनी: GP ${gp} के न्यूनतम वेतन (Column-4) पर नियतन`, basic});
+  } else {
+    const raw = effectiveBasic5*1.86;
+    let payBand = nextTen(raw);
+    if(payBand < pbMin) payBand = pbMin;
+    basic = payBand + gp;
+    let lbl = `5th Pay मूल वेतन ${basic5}`+(specialNote?` (${specialNote} → ${effectiveBasic5})`:'')+` × 1.86 = ${raw.toFixed(0)} → राउंड ऑफ ${payBand}${payBand===pbMin?' (पे-बैंड न्यूनतम)':''} + GP ${gp}`;
+    trace.push({date:optDate, label:lbl, basic});
+  }
+
+  // Build sorted checkpoint list: 1 July of each year (if eligible), and promotion date
+  const startYear = optDate.getFullYear();
+  const jan1 = new Date(startYear,0,1);
+  let firstIncYear = (optDate <= jan1) ? startYear : startYear+1;
+
+  let checkpoints = [];
+  for(let y=firstIncYear; new Date(y,6,1) <= uptoDate; y++){
+    checkpoints.push({type:'increment', date:new Date(y,6,1)});
+  }
+  if(promoOn && promoDate && promoDate <= uptoDate){
+    checkpoints.push({type:'promotion', date:promoDate});
+  }
+  checkpoints.sort((a,b)=>a.date-b.date);
+
+  let promotedAlready = false;
+
+  checkpoints.forEach(cp=>{
+    if(cp.type === 'increment'){
+      const inc = nextTen(basic*0.03);
+      basic += inc;
+      trace.push({date:cp.date, label:`वार्षिक वेतन वृद्धि (3% राउंड ऑफ) = ${inc}`, basic});
+
+      if(cp.date.getTime() === july2013.getTime() && uptoDate >= july2013){
+        const gpBefore2013 = gp; // GP actually held right now — may already reflect an earlier promotion/ACP
+        const revisedGP = (GP08_TO_GP13[gpBefore2013] !== undefined) ? GP08_TO_GP13[gpBefore2013] : gpBefore2013;
+        const diff = revisedGP - gpBefore2013;
+        if(diff !== 0){
+          basic += diff;
+          trace.push({date:cp.date, label:`2013 पुनर्निर्धारण: वर्तमान Grade Pay ${gpBefore2013} → संशोधित Grade Pay ${revisedGP} (अंतर +${diff}) जोड़ा गया`, basic});
+        }
+        gp = revisedGP; pbMin = GP13_TO_PBMIN[revisedGP] || pbMin;
+        if(!promotedAlready && ONE_TIME_INCREASE[gpBefore2013] > 0){
+          const ot = ONE_TIME_INCREASE[gpBefore2013];
+          basic += ot;
+          trace.push({date:cp.date, label:`One-Time Increase (कोई पदोन्नति प्राप्त नहीं) = ${ot}`, basic});
+        }
+      }
+    } else if(cp.type === 'promotion'){
+      const oldGP = gp;
+      const inc = nextTen(basic*0.03);
+      basic += inc;
+      trace.push({date:cp.date, label:`पदोन्नति/ACP पर एक वेतन वृद्धि (3%) = ${inc}`, basic});
+      const diff = promoGP - oldGP;
+      basic += diff;
+      const newPB = (promoGP>=8700)?37400:(promoGP>=5400)?15600:(promoGP>=3200)?9300:5200;
+      if(basic - promoGP < newPB){ basic = newPB + promoGP; }
+      trace.push({date:cp.date, label:`पदोन्नति फिक्सेशन: पुराने-नए GP का अंतर (${promoGP}-${oldGP}=${diff}) जोड़ा गया`, basic});
+      gp = promoGP; pbMin = newPB;
+      promotedAlready = true;
+    }
+  });
+
+  renderResults(sched, gp, basic, trace);
+});
+
+function renderResults(sched, finalGP, finalBasic, trace){
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('finalAmt').textContent = '₹' + Math.round(finalBasic).toLocaleString('en-IN');
+  document.getElementById('finalGP').textContent = 'Grade Pay ' + finalGP;
+  document.getElementById('finalDesc').innerHTML =
+    `<b>${sched.scale}</b> वेतनमान के कार्मिक का चयनित दिनांक तक <b>Pay in Pay Band + Grade Pay</b> फॉर्मूले के अनुसार अंतिम स्वीकृत मूल वेतन ऊपर दर्शाया गया है। पूर्ण गणना-क्रम नीचे दिए ट्रेस में देखें।`;
+
+  const tbody = document.querySelector('#traceTable tbody');
+  tbody.innerHTML = '';
+  trace.forEach(row=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${fmtDate(row.date)}</td><td>${row.label}</td><td class="amt">${Math.round(row.basic).toLocaleString('en-IN')}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'});
+  window.dispatchEvent(new Event('resize'));
+}
+</script>
+</body>
+</html>
